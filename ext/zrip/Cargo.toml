@@ -11,6 +11,3 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 zstd   = { version = "0.8.34", package = "zrip", features = ["frame", "dict_builder"] }
 rb-sys = "0.9.130"
-
-[build-dependencies]
-rb-sys = "0.9.130"

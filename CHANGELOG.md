@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Drop the unused `rb-sys` build dependency, which cargo 1.100 warns
+  about.
+
 ## [0.3.1] - 2026-12-03
 
 - Update the `zrip` crate dependency to 0.8.34. A codec no longer keeps an
