@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-03
+
+- Update the `zrip` crate dependency to 0.8.34. A codec no longer keeps an
+  output buffer the size of the largest input it compressed, and a
+  dictionary codec no longer copies an input above 1 MiB after the
+  dictionary. `DictTrainer` dictionaries hold sequence tables trained on
+  the samples, and small dictionary frames encode and decode faster.
+
 ## [0.3.0] - 2026-11-26
 
 - `FrameCodec#level=` and `BlockCodec#level=` switch later frames to a new
