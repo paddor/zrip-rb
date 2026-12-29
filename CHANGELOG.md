@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-29
+
 - Compile on Ruby 4.1, which added fields to the C struct that describes a
   native type.
 - Drop the unused `rb-sys` build dependency, which cargo 1.100 warns
