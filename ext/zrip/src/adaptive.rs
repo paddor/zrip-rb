@@ -5,7 +5,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
-use rb_sys::{rb_data_type_struct__bindgen_ty_1, rb_data_type_t, size_t, VALUE};
+use rb_sys::{rb_data_type_t, size_t, VALUE};
 use zstd::adaptive::{AdaptiveLevel, Bottleneck, CompressStats};
 
 use crate::rb::{self, RbResult, RubyErr};
@@ -25,19 +25,12 @@ static DATA_TYPE: OnceLock<NativeDataType> = OnceLock::new();
 fn data_type() -> *const rb_data_type_t {
     &DATA_TYPE
         .get_or_init(|| {
-            NativeDataType(rb_data_type_t {
-                wrap_struct_name: c"zrip_adaptive_level".as_ptr(),
-                function: rb_data_type_struct__bindgen_ty_1 {
-                    dmark: None,
-                    dfree: Some(free),
-                    dsize: Some(native_size),
-                    dcompact: None,
-                    reserved: [std::ptr::null_mut(); 1],
-                },
-                parent: std::ptr::null(),
-                data: std::ptr::null_mut(),
-                flags: 1,
-            })
+            NativeDataType(rb::data_type(
+                c"zrip_adaptive_level".as_ptr(),
+                free,
+                native_size,
+                1,
+            ))
         })
         .0
 }

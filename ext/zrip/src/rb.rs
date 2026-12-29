@@ -2,7 +2,7 @@ use std::ffi::{c_char, c_long, c_void, CStr, CString};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::ptr;
 
-use rb_sys::{rb_data_type_t, VALUE};
+use rb_sys::{rb_data_type_t, size_t, VALUE};
 
 pub type RbResult<T = VALUE> = Result<T, RubyErr>;
 
@@ -256,6 +256,24 @@ pub fn frozen_shareable_flags() -> VALUE {
     {
         1
     }
+}
+
+/// A typed data type without references to other objects. All other fields
+/// stay zero, whichever this Ruby has: 4.1 added some.
+pub fn data_type(
+    name: *const c_char,
+    free: unsafe extern "C" fn(*mut c_void),
+    size: unsafe extern "C" fn(*const c_void) -> size_t,
+    flags: VALUE,
+) -> rb_data_type_t {
+    let mut data_type: rb_data_type_t = unsafe { std::mem::zeroed() };
+
+    data_type.wrap_struct_name = name;
+    data_type.function.dfree = Some(free);
+    data_type.function.dsize = Some(size);
+    data_type.flags = flags;
+
+    data_type
 }
 
 pub fn make_shareable(value: VALUE) -> RbResult<()> {

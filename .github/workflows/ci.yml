@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.4', '4.0', 'truffleruby']
+        ruby: ['3.4', '4.1', 'truffleruby']
     steps:
     - uses: actions/checkout@v7
     - uses: dtolnay/rust-toolchain@stable
@@ -18,7 +18,7 @@ jobs:
         ruby-version: ${{ matrix.ruby }}
         bundler-cache: true
     - run: timeout 180 bundle exec rake
-    - if: matrix.ruby == '4.0'
+    - if: matrix.ruby == '4.1'
       run: cargo fmt --check
-    - if: matrix.ruby == '4.0'
+    - if: matrix.ruby == '4.1'
       run: bundle exec rake cargo_test clippy
